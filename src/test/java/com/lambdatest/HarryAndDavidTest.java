@@ -5,6 +5,7 @@
  * PROD ONLY.
  *
  * Run:
+ *   mvn test -DsuiteXmlFile=src/test/resources/testng.xml
  *   mvn --% exec:java -Dexec.mainClass=com.lambdatest.HarryAndDavidTest -q
  */
 
@@ -25,15 +26,21 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import com.microsoft.playwright.options.WaitUntilState;
+import org.testng.annotations.Test;
 
 public class HarryAndDavidTest {
 
-    private static final String USER       = System.getenv().getOrDefault("LT_USERNAME", "");
-    private static final String ACCESS_KEY = System.getenv().getOrDefault("LT_ACCESS_KEY", "");
+    private static final String USER       = Env.get("LT_USERNAME");
+    private static final String ACCESS_KEY = Env.get("LT_ACCESS_KEY");
     private static final String WS_BASE    = "wss://cdp.lambdatest.com/playwright";
     private static final String SITE_URL   = "https://uat-1-harryanddavid-astro.18f.tech/";
 
     public static void main(String[] args) {
+        new HarryAndDavidTest().harryAndDavidPopupCheck();
+    }
+
+    @Test(description = "Navigates to Harry & David UAT and dismisses the Chrome notification popup")
+    public void harryAndDavidPopupCheck() {
         Gson gson = new GsonBuilder().disableHtmlEscaping().create();
 
         Map<String, Object> ltOptions = new LinkedHashMap<>();

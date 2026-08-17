@@ -12,6 +12,7 @@
  *   LT_USERNAME, LT_ACCESS_KEY
  *
  * How to run:
+ *   mvn test -DsuiteXmlFile=src/test/resources/testng.xml
  *   mvn --% exec:java -Dexec.mainClass=com.lambdatest.AndroidTest -q
  *
  * Test website: https://myweb-two-tawny-vazidpw.vercel.app/forms
@@ -45,12 +46,14 @@ import com.microsoft.playwright.assertions.LocatorAssertions;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import com.microsoft.playwright.options.WaitUntilState;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public class AndroidTest {
 
     // ===================== CONFIGURATION =====================
-    private static final String USER              = System.getenv().getOrDefault("LT_USERNAME", "");
-    private static final String ACCESS_KEY        = System.getenv().getOrDefault("LT_ACCESS_KEY", "");
+    private static final String USER              = Env.get("LT_USERNAME");
+    private static final String ACCESS_KEY        = Env.get("LT_ACCESS_KEY");
     private static final String PLAYWRIGHT_VERSION = "1.53.0";
     private static final String WS_BASE            = "wss://cdp.lambdatest.com/playwright";
 
@@ -65,10 +68,15 @@ public class AndroidTest {
     private static final String SUBMIT_BTN_TEXT = "Submit Form";
     // =========================================================
 
-    private static int passed = 0;
-    private static int failed = 0;
+    private int passed = 0;
+    private int failed = 0;
 
     public static void main(String[] args) {
+        new AndroidTest().androidCommands();
+    }
+
+    @Test(description = "Validates 29 Playwright commands on a real Android device")
+    public void androidCommands() {
         Gson gson = new GsonBuilder().disableHtmlEscaping().create();
 
         // Build capabilities for LambdaTest session
@@ -314,6 +322,10 @@ public class AndroidTest {
 
             browser.close();
         }
+
+        if (failed > 0) {
+            Assert.fail(failed + " failed, " + passed + " passed");
+        }
     }
 
     /**
@@ -335,7 +347,7 @@ public class AndroidTest {
     }
 
     // Step runner: executes a command and tracks pass/fail
-    static void step(String name, Runnable command) {
+    void step(String name, Runnable command) {
         System.out.println("--- " + name + " ---");
         try {
             command.run();

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="LambdaTest Playwright Suite" verbose="1" parallel="false">
+    <test name="Android Real Device">
+        <classes>
+            <class name="com.lambdatest.AndroidTest"/>
+        </classes>
+    </test>
+    <test name="iOS Real Device">
+        <classes>
+            <class name="com.lambdatest.IosTest"/>
+        </classes>
+    </test>
+    <test name="Harry and David">
+        <classes>
+            <class name="com.lambdatest.HarryAndDavidTest"/>
+        </classes>
+    </test>
+</suite>
